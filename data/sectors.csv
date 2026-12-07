@@ -1,16 +1,16 @@
 sector,weight_pct,target_weight_pct,sector_return_pct,contribution_pct
-Financial Services,33.43,34.0,8.98,3.07
-Consumer Services,10.23,8.0,41.84,3.34
-Healthcare,7.98,7.0,26.36,1.85
-Information Technology,7.78,8.5,1.29,0.11
-Automobile and Auto Components,7.46,7.5,10.97,0.81
-Power,5.25,7.0,-16.93,-1.18
-Services,5.12,4.0,41.66,1.66
-Telecommunication,5.01,5.0,10.99,0.55
-Realty,4.53,4.0,25.59,1.02
-Consumer Durables,3.01,3.0,11.41,0.34
-Capital Goods,2.64,4.0,-26.53,-1.06
-Construction,2.15,2.0,19.68,0.39
-Metals & Mining,1.96,2.0,8.61,0.17
-Fast Moving Consumer Goods,1.82,2.0,0.73,0.01
-Construction Materials,1.58,2.0,-12.5,-0.25
+Financial Services,33.19,34.0,9.02,3.07
+Consumer Services,10.26,8.0,43.22,3.46
+Information Technology,8.08,8.5,5.96,0.51
+Healthcare,8.0,7.0,27.68,1.94
+Automobile and Auto Components,7.37,7.5,10.5,0.78
+Power,5.3,7.0,-15.5,-1.09
+Services,5.15,4.0,43.58,1.75
+Telecommunication,4.99,5.0,11.32,0.57
+Realty,4.4,4.0,22.85,0.91
+Consumer Durables,3.05,3.0,13.68,0.41
+Capital Goods,2.64,4.0,-25.96,-1.04
+Construction,2.16,2.0,20.82,0.41
+Metals & Mining,1.99,2.0,11.16,0.22
+Fast Moving Consumer Goods,1.82,2.0,1.52,0.03
+Construction Materials,1.56,2.0,-12.71,-0.25
