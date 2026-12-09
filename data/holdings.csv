@@ -1,36 +1,36 @@
 ticker,company,sector,industry,weight_pct,target_weight_pct,active_weight_pct,entry_date,entry_price,last_price,return_since_entry_pct,contribution_pct
-AXISHEALTH,Axis Nifty Healthcare ETF,Healthcare,Healthcare diversified,8.01,7.0,1.01,2026-03-20,146.65,188.18,28.32,1.98
-HDFCBANK,HDFC Bank,Financial Services,Bank - Pvt,7.96,8.0,-0.04,2026-03-20,780.45,870.9,11.59,0.93
-SBIN,SBI,Financial Services,Bank - PSU,6.63,7.0,-0.37,2026-03-20,1058.0,1123.0,6.14,0.43
-KOTAKBANK,Kotak Mahindra Bank,Financial Services,Bank - Pvt,6.31,5.0,1.31,2026-03-20,366.75,518.8,41.46,2.07
-BHARTIARTL,Bharti Airtel,Telecommunication,Telecom,4.92,5.0,-0.08,2026-03-20,1846.1,2033.8,10.17,0.51
-MANAPPURAM,Manappuram Finance,Financial Services,NBFC - Gold & MFI,4.75,5.0,-0.25,2026-03-20,259.25,275.85,6.4,0.32
-SHRIRAMFIN,Shriram Finance,Financial Services,NBFC - Auto,4.34,5.0,-0.66,2026-03-20,938.6,913.85,-2.64,-0.13
-INDHOTEL,Indian Hotels,Consumer Services,Hotels,3.93,3.0,0.93,2026-03-20,615.55,904.5,46.94,1.41
-ADANIPORTS,Adani Ports,Services,Ports,3.74,3.0,0.74,2026-03-20,1365.4,1907.1,39.67,1.19
-ETERNAL,Eternal (Zomato),Consumer Services,Q - Commerce,3.64,2.5,1.14,2026-03-20,232.29,379.4,63.33,1.58
-TCS,TCS,Information Technology,IT,3.5,3.5,-0.0,2026-03-20,2390.6,2667.1,11.57,0.41
-RECLTD,REC Ltd,Financial Services,NBFC - Power,3.18,4.0,-0.82,2026-03-20,330.5,294.75,-10.82,-0.43
-TITAN,Titan,Consumer Durables,Jewellery & Watches,3.14,3.0,0.14,2026-03-20,4106.6,4828.7,17.58,0.53
-INFY,Infosys,Information Technology,IT,3.06,3.5,-0.44,2026-03-20,1255.9,1228.9,-2.15,-0.08
-WAAREEENER,Waaree Energies,Capital Goods,Solar manufacturing,2.75,4.0,-1.25,2026-03-20,3165.9,2444.0,-22.8,-0.91
-LODHA,Lodha Developers,Realty,Retail & Commercial developer,2.68,2.0,0.68,2026-03-20,796.9,1198.0,50.33,1.01
-EICHERMOT,Eicher Motors,Automobile and Auto Components,2W Auto & HCV,2.65,2.5,0.15,2026-03-20,6909.0,8246.0,19.35,0.48
-LEMONTREE,Lemontree Hotels,Consumer Services,Hotels,2.6,2.5,0.1,2026-03-20,105.66,123.43,16.82,0.42
-M&M,Mahindra & Mahindra,Automobile and Auto Components,4W Auto LCV,2.49,2.5,-0.01,2026-03-20,3066.1,3403.2,10.99,0.28
-NTPC,NTPC,Power,Thermal Power generation,2.45,3.25,-0.8,2026-03-20,380.95,322.5,-15.34,-0.5
-TATAPOWER,Tata Power,Power,"T&D, Generation - diversified",2.36,3.25,-0.89,2026-03-20,402.4,327.7,-18.56,-0.6
-LT,Larsen & Toubro,Construction,Construction - Diversified,2.15,2.0,0.15,2026-03-20,3434.8,4160.0,21.11,0.42
-FORCEMOT,Force Motors,Automobile and Auto Components,4W Auto HCV,1.94,2.0,-0.06,2026-03-20,21585.0,24190.0,12.07,0.23
-ITC,ITC Ltd,Fast Moving Consumer Goods,"Cigarettes, FMCG & Paper",1.8,2.0,-0.2,2026-03-20,299.95,301.8,0.62,0.01
-KRT,REITs (Knowledge Realty Trust),Realty,REIT,1.69,2.0,-0.31,2026-03-20,117.1,111.27,-4.98,-0.1
-AMBUJACEM,Ambuja Cements,Construction Materials,Cement,1.59,2.0,-0.41,2026-03-20,420.55,373.4,-11.21,-0.22
-HCLTECH,HCL Tech,Information Technology,IT,1.55,1.5,0.05,2026-03-20,1333.7,1555.0,16.59,0.25
-WEWORK,Wework India,Services,Workplace Services,1.35,1.0,0.35,2026-03-20,470.0,712.65,51.63,0.52
-VEDL-AL,Vedanta Aluminium Metal,Metals & Mining,Vedanta demerged entity,1.07,0.0,1.07,2026-03-20,84.06,402.35,378.63,0.95
-VEDL,Vedanta Ltd,Metals & Mining,"Explortion, Extracting and Processing",0.64,2.0,-1.36,2026-03-20,336.25,242.35,-27.93,-0.28
-FIEMIND,Fiem Industries,Automobile and Auto Components,Auto ancilliary,0.45,0.5,-0.05,2026-03-20,2026.8,2022.6,-0.21,-0.0
-IEX,IEX,Power,Power Exchange,0.4,0.5,-0.1,2026-03-20,120.53,108.57,-9.92,-0.05
-VEDL-PWR,Talwandi Sabo Power (Vedanta Power),Metals & Mining,Vedanta demerged entity,0.09,0.0,0.09,2026-03-20,84.06,34.77,-58.64,-0.15
-VEDL-OG,Vedanta oil & gas,Metals & Mining,Vedanta demerged entity,0.08,0.0,0.08,2026-03-20,84.06,29.45,-64.97,-0.16
-VEDL-IS,Vedanta Iron & Steel,Metals & Mining,Vedanta demerged entity,0.06,0.0,0.06,2026-03-20,84.06,24.02,-71.43,-0.18
+AXISHEALTH,Axis Nifty Healthcare ETF,Healthcare,Healthcare diversified,7.99,7.0,0.99,2026-03-20,146.65,187.68,27.98,1.96
+HDFCBANK,HDFC Bank,Financial Services,Bank - Pvt,7.92,8.0,-0.08,2026-03-20,780.45,866.5,11.03,0.88
+SBIN,SBI,Financial Services,Bank - PSU,6.69,7.0,-0.31,2026-03-20,1058.0,1132.5,7.04,0.49
+KOTAKBANK,Kotak Mahindra Bank,Financial Services,Bank - Pvt,6.31,5.0,1.31,2026-03-20,366.75,518.7,41.43,2.07
+BHARTIARTL,Bharti Airtel,Telecommunication,Telecom,4.91,5.0,-0.09,2026-03-20,1846.1,2030.9,10.01,0.5
+MANAPPURAM,Manappuram Finance,Financial Services,NBFC - Gold & MFI,4.67,5.0,-0.33,2026-03-20,259.25,271.3,4.65,0.23
+SHRIRAMFIN,Shriram Finance,Financial Services,NBFC - Auto,4.35,5.0,-0.65,2026-03-20,938.6,914.5,-2.57,-0.13
+INDHOTEL,Indian Hotels,Consumer Services,Hotels,4.0,3.0,1.0,2026-03-20,615.55,920.9,49.61,1.49
+ETERNAL,Eternal (Zomato),Consumer Services,Q - Commerce,3.86,2.5,1.36,2026-03-20,232.29,402.35,73.21,1.83
+ADANIPORTS,Adani Ports,Services,Ports,3.75,3.0,0.75,2026-03-20,1365.4,1909.0,39.81,1.2
+TCS,TCS,Information Technology,IT,3.53,3.5,0.03,2026-03-20,2390.6,2693.0,12.65,0.44
+RECLTD,REC Ltd,Financial Services,NBFC - Power,3.14,4.0,-0.86,2026-03-20,330.5,291.0,-11.95,-0.48
+INFY,Infosys,Information Technology,IT,3.12,3.5,-0.38,2026-03-20,1255.9,1252.8,-0.25,-0.01
+TITAN,Titan,Consumer Durables,Jewellery & Watches,3.1,3.0,0.1,2026-03-20,4106.6,4765.8,16.05,0.48
+WAAREEENER,Waaree Energies,Capital Goods,Solar manufacturing,2.67,4.0,-1.33,2026-03-20,3165.9,2380.0,-24.82,-0.99
+LODHA,Lodha Developers,Realty,Retail & Commercial developer,2.66,2.0,0.66,2026-03-20,796.9,1187.5,49.01,0.98
+EICHERMOT,Eicher Motors,Automobile and Auto Components,2W Auto & HCV,2.64,2.5,0.14,2026-03-20,6909.0,8229.0,19.11,0.48
+LEMONTREE,Lemontree Hotels,Consumer Services,Hotels,2.6,2.5,0.1,2026-03-20,105.66,123.17,16.57,0.41
+M&M,Mahindra & Mahindra,Automobile and Auto Components,4W Auto LCV,2.46,2.5,-0.04,2026-03-20,3066.1,3366.0,9.78,0.25
+NTPC,NTPC,Power,Thermal Power generation,2.42,3.25,-0.83,2026-03-20,380.95,317.8,-16.58,-0.54
+TATAPOWER,Tata Power,Power,"T&D, Generation - diversified",2.34,3.25,-0.91,2026-03-20,402.4,324.75,-19.3,-0.63
+LT,Larsen & Toubro,Construction,Construction - Diversified,2.14,2.0,0.14,2026-03-20,3434.8,4137.5,20.46,0.41
+FORCEMOT,Force Motors,Automobile and Auto Components,4W Auto HCV,1.93,2.0,-0.07,2026-03-20,21585.0,24070.0,11.51,0.22
+ITC,ITC Ltd,Fast Moving Consumer Goods,"Cigarettes, FMCG & Paper",1.79,2.0,-0.21,2026-03-20,299.95,300.5,0.18,0.0
+KRT,REITs (Knowledge Realty Trust),Realty,REIT,1.71,2.0,-0.29,2026-03-20,117.1,111.97,-4.38,-0.09
+HCLTECH,HCL Tech,Information Technology,IT,1.6,1.5,0.1,2026-03-20,1333.7,1604.6,20.31,0.3
+AMBUJACEM,Ambuja Cements,Construction Materials,Cement,1.56,2.0,-0.44,2026-03-20,420.55,366.9,-12.76,-0.26
+WEWORK,Wework India,Services,Workplace Services,1.35,1.0,0.35,2026-03-20,470.0,710.25,51.12,0.51
+VEDL-AL,Vedanta Aluminium Metal,Metals & Mining,Vedanta demerged entity,1.03,0.0,1.03,2026-03-20,84.06,388.0,361.56,0.91
+VEDL,Vedanta Ltd,Metals & Mining,"Explortion, Extracting and Processing",0.65,2.0,-1.35,2026-03-20,336.25,243.0,-27.73,-0.28
+FIEMIND,Fiem Industries,Automobile and Auto Components,Auto ancilliary,0.46,0.5,-0.04,2026-03-20,2026.8,2051.8,1.23,0.01
+IEX,IEX,Power,Power Exchange,0.41,0.5,-0.09,2026-03-20,120.53,110.69,-8.16,-0.04
+VEDL-PWR,Talwandi Sabo Power (Vedanta Power),Metals & Mining,Vedanta demerged entity,0.09,0.0,0.09,2026-03-20,84.06,34.55,-58.9,-0.15
+VEDL-OG,Vedanta oil & gas,Metals & Mining,Vedanta demerged entity,0.08,0.0,0.08,2026-03-20,84.06,29.07,-65.42,-0.16
+VEDL-IS,Vedanta Iron & Steel,Metals & Mining,Vedanta demerged entity,0.06,0.0,0.06,2026-03-20,84.06,23.8,-71.69,-0.18
