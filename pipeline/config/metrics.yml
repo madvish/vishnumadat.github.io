@@ -1212,7 +1212,7 @@ metrics:
   tab: india_rates_equity
   section: in_policy
   unit: '%'
-  source: manual
+  source: india_yields
   ticker: ''
   polarity: down_good
   frequency: weekly
@@ -1223,7 +1223,7 @@ metrics:
   tab: india_rates_equity
   section: in_policy
   unit: '%'
-  source: manual
+  source: india_yields
   ticker: ''
   polarity: down_good
   frequency: weekly
@@ -1234,7 +1234,7 @@ metrics:
   tab: india_rates_equity
   section: in_policy
   unit: '%'
-  source: manual
+  source: india_yields
   ticker: ''
   polarity: down_good
   frequency: weekly
@@ -1267,7 +1267,7 @@ metrics:
   tab: india_rates_equity
   section: in_gsec_yields
   unit: '%'
-  source: manual
+  source: india_yields
   ticker: ''
   polarity: down_good
   frequency: daily
@@ -1278,7 +1278,7 @@ metrics:
   tab: india_rates_equity
   section: in_gsec_yields
   unit: '%'
-  source: manual
+  source: india_yields
   ticker: ''
   polarity: down_good
   frequency: daily
@@ -1289,7 +1289,7 @@ metrics:
   tab: india_rates_equity
   section: in_gsec_yields
   unit: '%'
-  source: manual
+  source: india_yields
   ticker: ''
   polarity: down_good
   frequency: daily
@@ -1300,7 +1300,7 @@ metrics:
   tab: india_rates_equity
   section: in_gsec_yields
   unit: '%'
-  source: manual
+  source: india_yields
   ticker: ''
   polarity: down_good
   frequency: daily
@@ -1311,7 +1311,7 @@ metrics:
   tab: india_rates_equity
   section: in_gsec_yields
   unit: '%'
-  source: manual
+  source: india_yields
   ticker: ''
   polarity: down_good
   frequency: daily
@@ -1322,7 +1322,7 @@ metrics:
   tab: india_rates_equity
   section: in_gsec_yields
   unit: '%'
-  source: manual
+  source: india_yields
   ticker: ''
   polarity: down_good
   frequency: daily
@@ -1333,7 +1333,7 @@ metrics:
   tab: india_rates_equity
   section: in_gsec_yields
   unit: '%'
-  source: manual
+  source: india_yields
   ticker: ''
   polarity: down_good
   frequency: daily
@@ -1344,7 +1344,7 @@ metrics:
   tab: india_rates_equity
   section: in_gsec_yields
   unit: '%'
-  source: manual
+  source: india_yields
   ticker: ''
   polarity: down_good
   frequency: daily
@@ -1355,7 +1355,7 @@ metrics:
   tab: india_rates_equity
   section: in_gsec_yields
   unit: '%'
-  source: manual
+  source: india_yields
   ticker: ''
   polarity: down_good
   frequency: daily

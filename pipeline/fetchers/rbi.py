@@ -66,8 +66,10 @@ def fetch_latest_rbi_mmo() -> Dict[str, Dict[str, Any]]:
 
         sub_soup = BeautifulSoup(sub_resp.text, "html.parser")
 
-        # Parse table cells
+        # Parse leaf table rows only (avoid nested outer layout <tr> containers)
         for tr in sub_soup.find_all("tr"):
+            if tr.find("tr") is not None:
+                continue
             row_text = tr.get_text(separator=" ", strip=True)
 
             # 1. MSF Rate

@@ -26,6 +26,7 @@ from fetchers.ncdex import fetch_ncdex_live
 from fetchers.moneycontrol import fetch_moneycontrol_commodities, fetch_moneycontrol_fii_dii
 from fetchers.investing import fetch_investing_us_bonds, fetch_investing_macro_indicators
 from fetchers.damodaran import fetch_damodaran_erp
+from fetchers.india_yields import fetch_india_yield_curve
 from validate import validate_all_manual_inputs
 
 CONFIG_PATH = PIPELINE_DIR / "config" / "metrics.yml"
@@ -173,6 +174,7 @@ def run_pipeline():
     investing_metrics = [m for m in metrics_cfg if m.get("source") == "investing"]
     ncdex_metrics = [m for m in metrics_cfg if m.get("source") == "ncdex"]
     damodaran_metrics = [m for m in metrics_cfg if m.get("source") == "damodaran"]
+    india_yields_metrics = [m for m in metrics_cfg if m.get("source") == "india_yields"]
     computed_metrics = [m for m in metrics_cfg if m.get("source") == "computed"]
     manual_metrics = [m for m in metrics_cfg if m.get("source") == "manual"]
 
@@ -275,6 +277,19 @@ def run_pipeline():
             mid = m["id"]
             if mid in damodaran_data:
                 obs = damodaran_data[mid]
+                new_data = pd.DataFrame([{"date": obs["date"], "value": obs["value"]}])
+                metric_histories[mid] = save_history(mid, new_data)
+            else:
+                metric_histories[mid] = load_existing_history(mid)
+
+    # 5g. Fetch India Sovereign Yield Curve & T-Bills (CCIL + TradingEconomics)
+    if india_yields_metrics:
+        print(f"\n--- Fetching India G-Sec & T-Bill Yield Curve ({len(india_yields_metrics)} series) ---")
+        in_yield_data = fetch_india_yield_curve()
+        for m in india_yields_metrics:
+            mid = m["id"]
+            if mid in in_yield_data:
+                obs = in_yield_data[mid]
                 new_data = pd.DataFrame([{"date": obs["date"], "value": obs["value"]}])
                 metric_histories[mid] = save_history(mid, new_data)
             else:
