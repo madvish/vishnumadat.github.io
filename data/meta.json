@@ -1,12 +1,12 @@
 {
-  "last_updated": "2026-12-17",
-  "data_as_of": "2026-12-17",
+  "last_updated": "2026-12-18",
+  "data_as_of": "2026-12-18",
   "inception": "2026-03-20",
   "benchmark": "Nifty 500",
   "currency": "INR",
-  "since_inception_return_pct": 10.52,
-  "benchmark_return_pct": 12.63,
-  "alpha_pp": -2.11,
+  "since_inception_return_pct": 10.54,
+  "benchmark_return_pct": 13.11,
+  "alpha_pp": -2.56,
   "positions": 35,
   "annualised_note": "Annualised figures are shown only after one year of history.",
   "live_tracking_start": "2026-10-23"
