@@ -7,6 +7,7 @@ metric computation, validation, and latest.json generation.
 from datetime import datetime
 import json
 from pathlib import Path
+import re
 import sys
 from typing import Any, Dict, List
 import pandas as pd
@@ -84,6 +85,11 @@ def load_config() -> List[Dict[str, Any]]:
     return data.get("metrics", [])
 
 
+def drop_future_rows(df: pd.DataFrame) -> pd.DataFrame:
+    """Discard observations dated after today; they would pin a metric as its latest value."""
+    return df[df["date"].astype(str) <= datetime.now().strftime("%Y-%m-%d")]
+
+
 def load_existing_history(metric_id: str) -> pd.DataFrame:
     file_path = HISTORY_DIR / f"{metric_id}.csv"
     if file_path.exists():
@@ -92,7 +98,8 @@ def load_existing_history(metric_id: str) -> pd.DataFrame:
             if not df.empty and "date" in df.columns and "value" in df.columns:
                 df["date"] = df["date"].astype(str)
                 df["value"] = pd.to_numeric(df["value"], errors="coerce")
-                return df.dropna(subset=["date", "value"]).sort_values(by="date")
+                df = drop_future_rows(df.dropna(subset=["date", "value"]))
+                return df.sort_values(by="date")
         except Exception as e:
             print(f"[History] Error reading history for {metric_id}: {e}")
     return pd.DataFrame(columns=["date", "value"])
@@ -107,7 +114,7 @@ def save_history(metric_id: str, new_df: pd.DataFrame) -> pd.DataFrame:
     combined = pd.concat([existing_df, new_df], ignore_index=True)
     combined["date"] = combined["date"].astype(str)
     combined["value"] = pd.to_numeric(combined["value"], errors="coerce")
-    combined = combined.dropna(subset=["date", "value"])
+    combined = drop_future_rows(combined.dropna(subset=["date", "value"]))
     # Drop duplicates by date, keeping the latest value
     combined = combined.drop_duplicates(subset=["date"], keep="last")
     combined = combined.sort_values(by="date")
@@ -115,6 +122,40 @@ def save_history(metric_id: str, new_df: pd.DataFrame) -> pd.DataFrame:
     file_path = HISTORY_DIR / f"{metric_id}.csv"
     combined.to_csv(file_path, index=False)
     return combined
+
+
+def save_release(metric_id: str, date: str, value: float) -> pd.DataFrame:
+    """Save a periodic release, dated by when its value first appeared.
+
+    The source gives the latest print without a usable date. Re-dating it on every run
+    would make an old release look new, so unchanged values add no row.
+    """
+    df = load_existing_history(metric_id)
+    df = df[df["value"] != df["value"].shift()]
+    if df.empty or float(df.iloc[-1]["value"]) != float(value):
+        new = pd.DataFrame([{"date": date, "value": float(value)}])
+        df = new if df.empty else pd.concat([df[df["date"] < date], new], ignore_index=True)
+    df.to_csv(HISTORY_DIR / f"{metric_id}.csv", index=False)
+    return df
+
+
+def mark_stale_computed(
+    metrics_cfg: List[Dict[str, Any]], all_stats: Dict[str, Dict[str, Any]]
+) -> None:
+    """Flag computed metrics as stale when any input, direct or indirect, is stale."""
+    formulas = {m["id"]: m.get("compute_formula") or "" for m in metrics_cfg}
+
+    def is_stale(mid: str) -> bool:
+        stats = all_stats.get(mid)
+        if stats is None:
+            return False
+        inputs = re.findall(r"[a-zA-Z_]\w*", formulas.get(mid, ""))
+        return stats["stale"] or any(is_stale(i) for i in inputs)
+
+    for mid, stats in all_stats.items():
+        if formulas.get(mid) and stats["status"] == "ok" and is_stale(mid):
+            stats["stale"] = True
+            stats["status"] = "stale"
 
 
 def load_manual_data() -> Dict[str, pd.DataFrame]:
@@ -264,8 +305,11 @@ def run_pipeline():
             mid = m["id"]
             if mid in all_inv_data:
                 obs = all_inv_data[mid]
-                new_data = pd.DataFrame([{"date": obs["date"], "value": obs["value"]}])
-                metric_histories[mid] = save_history(mid, new_data)
+                if mid in macro_data:
+                    metric_histories[mid] = save_release(mid, obs["date"], obs["value"])
+                else:
+                    new_data = pd.DataFrame([{"date": obs["date"], "value": obs["value"]}])
+                    metric_histories[mid] = save_history(mid, new_data)
             else:
                 metric_histories[mid] = load_existing_history(mid)
 
@@ -277,8 +321,7 @@ def run_pipeline():
             mid = m["id"]
             if mid in damodaran_data:
                 obs = damodaran_data[mid]
-                new_data = pd.DataFrame([{"date": obs["date"], "value": obs["value"]}])
-                metric_histories[mid] = save_history(mid, new_data)
+                metric_histories[mid] = save_release(mid, obs["date"], obs["value"])
             else:
                 metric_histories[mid] = load_existing_history(mid)
 
@@ -329,13 +372,19 @@ def run_pipeline():
     stale_metrics = 0
     missing_metrics = 0
 
+    all_stats: Dict[str, Dict[str, Any]] = {}
+    for m in metrics_cfg:
+        mid = m["id"]
+        m_history = metric_histories.get(mid, load_existing_history(mid))
+        all_stats[mid] = compute_metric_stats(m, m_history, current_year=current_year)
+    mark_stale_computed(metrics_cfg, all_stats)
+
     for m in metrics_cfg:
         mid = m["id"]
         tab_id = m.get("tab", "us_rates_equity")
         sec_id = m.get("section", "default")
 
-        m_history = metric_histories.get(mid, load_existing_history(mid))
-        stats = compute_metric_stats(m, m_history, current_year=current_year)
+        stats = all_stats[mid]
 
         total_metrics += 1
         if stats["status"] == "ok":

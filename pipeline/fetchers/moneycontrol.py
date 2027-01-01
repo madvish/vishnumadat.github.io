@@ -173,6 +173,11 @@ def fetch_moneycontrol_fii_dii():
         df["week_start"] = df["dt"].apply(lambda d: d - timedelta(days=d.weekday()))
         df["week_end"] = df["week_start"] + timedelta(days=4)
 
+        # The source is a rolling window of days, so its oldest week is usually cut
+        # short. Skip it, or its partial sum would overwrite the full week on disk.
+        if df["week_start"].nunique() > 1 and df["dt"].min() != df["week_start"].min():
+            df = df[df["week_start"] > df["week_start"].min()]
+
         weekly_records = []
         for (w_start, w_end), group in df.groupby(["week_start", "week_end"]):
             max_d = group["date"].max()

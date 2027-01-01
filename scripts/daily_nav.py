@@ -65,6 +65,13 @@ def parse_args():
             "'workbook' (use cached prices from workbook prices sheet)."
         ),
     )
+    parser.add_argument(
+        "--rebuild-from",
+        type=dt.date.fromisoformat,
+        default=None,
+        metavar="YYYY-MM-DD",
+        help="Re-fetch and recompute saved days from this date onward.",
+    )
     return parser.parse_args()
 
 
@@ -476,6 +483,26 @@ def main():
             existing_nav_df = None
             last_saved_date = None
 
+    # The last saved day may hold intraday prices from a run during market hours, so it is
+    # always recomputed. Values saved for it are reused only where Yahoo has no price.
+    saved_rows = {}
+    recompute_from = args.rebuild_from or last_saved_date
+    if last_saved_date is not None and recompute_from <= last_saved_date:
+        cutoff = recompute_from.isoformat()
+        replaced = existing_prices_df[existing_prices_df["date"] >= cutoff]
+        missing = {d for d in replaced["date"]} - {d.isoformat() for d in calendar_dates}
+        if missing and args.rebuild_from:
+            raise SystemExit(f"STOP: benchmark history has no data for saved dates: {sorted(missing)}.")
+        if not missing:
+            print(f"Recomputing {len(replaced)} saved day(s) from {cutoff}.")
+            saved_rows = {row["date"]: row for _, row in replaced.iterrows()}
+            existing_prices_df = existing_prices_df[existing_prices_df["date"] < cutoff].reset_index(drop=True)
+            existing_nav_df = existing_nav_df[existing_nav_df["date"] < cutoff].reset_index(drop=True)
+            if existing_nav_df.empty:
+                existing_prices_df = existing_nav_df = last_saved_date = None
+            else:
+                last_saved_date = dt.date.fromisoformat(existing_nav_df["date"].iloc[-1])
+
     # Filter dates if appending
     if last_saved_date is not None:
         dates_to_compute = [d for d in calendar_dates if d > last_saved_date]
@@ -540,6 +567,7 @@ def main():
     for current_date in dates_to_run:
         row_prices = {"date": current_date.isoformat()}
         current_stale = []
+        saved_row = saved_rows.get(current_date.isoformat())
 
         # Benchmark price
         bm_price = None
@@ -551,6 +579,8 @@ def main():
             val = raw_yf_df.loc[current_date, BENCHMARK_SYMBOL]
             if pd.notna(val) and float(val) > 0:
                 bm_price = float(val)
+        if bm_price is None and saved_row is not None and pd.notna(saved_row["NIFTY500"]):
+            bm_price = float(saved_row["NIFTY500"])
         if bm_price is None or pd.isna(bm_price) or bm_price <= 0:
             bm_price = last_known_prices.get("NIFTY500", bm_incept_close)
 
@@ -569,6 +599,12 @@ def main():
                     val = raw_yf_df.loc[current_date, sym]
                     if pd.notna(val) and float(val) > 0:
                         price = float(val)
+                        missing_day_counter[ticker] = 0
+
+                # Keep the price already saved for this day, unless it was itself carried forward
+                if price is None and saved_row is not None and pd.notna(saved_row.get(ticker)):
+                    if ticker not in str(saved_row.get("stale_tickers", "")).split(";"):
+                        price = float(saved_row[ticker])
                         missing_day_counter[ticker] = 0
 
                 # Missing price handling
