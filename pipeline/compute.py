@@ -3,7 +3,8 @@
 Computes:
 - THIS: Latest available observation date & value
 - LAST: Observation as-of (THIS - 7 days), or last available on or before that date
-- BASE: Observation as-of Jan 1 of the current year, or last available on or before that date
+- BASE: for prices, the last close before Jan 1 of the current year; for other types, the
+  observation as-of Jan 1. Falls back to the first observation of the year if there is none.
 - change:
     - rate: THIS - LAST (pp)
     - price: (THIS / LAST - 1) * 100 (%)
@@ -18,6 +19,33 @@ from datetime import datetime, timedelta
 from typing import Any, Dict, List, Optional
 import numpy as np
 import pandas as pd
+
+
+# Flows stored as running week-to-date totals, one row per pipeline run day
+WEEKLY_FLOW_IDS = ("in_fpi_equity", "in_dii_equity", "in_fpi_debt")
+
+
+def weekly_flow_totals(df: pd.DataFrame) -> pd.DataFrame:
+    """Keep only the last (most complete) running total of each Monday-based week."""
+    dates = pd.to_datetime(df["date"])
+    week = dates - pd.to_timedelta(dates.dt.day_of_week, unit="D")
+    return df[~week.duplicated(keep="last")]
+
+
+def weekly_flow_ytd(df: pd.DataFrame, year: int) -> float:
+    """Sum weekly totals for the year, excluding the prior-year part of a straddling week."""
+    jan1 = f"{year}-01-01"
+    in_year = df[df["date"] >= jan1]
+    if in_year.empty:
+        return 0.0
+    total = float(weekly_flow_totals(in_year)["value"].sum())
+    jan1_dt = datetime(year, 1, 1)
+    monday = (jan1_dt - timedelta(days=jan1_dt.weekday())).strftime("%Y-%m-%d")
+    sunday = (jan1_dt + timedelta(days=6 - jan1_dt.weekday())).strftime("%Y-%m-%d")
+    before = df[(df["date"] >= monday) & (df["date"] < jan1)]
+    if not before.empty and in_year.iloc[0]["date"] <= sunday:
+        total -= float(before.iloc[-1]["value"])
+    return round(total, 2)
 
 
 def get_as_of_observation(df: pd.DataFrame, target_date_str: str) -> Optional[Dict[str, Any]]:
@@ -137,6 +165,10 @@ def compute_metric_stats(
     if clean_df.empty:
         return res
 
+    flow_rows = clean_df
+    if metric_id in WEEKLY_FLOW_IDS:
+        clean_df = weekly_flow_totals(clean_df)
+
     # 1. THIS: Latest available observation
     latest_row = clean_df.iloc[-1]
     this_date_str = str(latest_row["date"])
@@ -151,7 +183,11 @@ def compute_metric_stats(
 
     # 2. LAST: Observation as-of (THIS - 7 days)
     target_last_date = (this_dt - timedelta(days=7)).strftime("%Y-%m-%d")
-    last_obs = get_as_of_observation(clean_df, target_last_date)
+    if metric_id in WEEKLY_FLOW_IDS:
+        # Previous week's total, whichever weekday the current week has reached
+        last_obs = get_as_of_observation(clean_df.iloc[:-1], this_date_str)
+    else:
+        last_obs = get_as_of_observation(clean_df, target_last_date)
     if last_obs is not None:
         last_val = last_obs["value"]
         res["last_value"] = round(last_val, 2)
@@ -163,18 +199,14 @@ def compute_metric_stats(
         else:
             res["change"] = round(this_val - last_val, 2)
 
-    # 3. BASE: 1st available fresh data/data release in January of current year (January trigger)
+    # 3. BASE: prior-year close for prices, as-of Jan 1 otherwise
     year = current_year if current_year is not None else this_dt.year
-    year_rows = clean_df[clean_df["date"] >= f"{year}-01-01"]
-    
-    if not year_rows.empty:
-        # 1st available fresh data release of the year
-        earliest_row = year_rows.iloc[0]
-        base_obs = {"date": str(earliest_row["date"]), "value": float(earliest_row["value"])}
-    else:
-        # Fallback to the latest available observation on or before Jan 1 if no year data yet
-        target_base_date = f"{year}-01-01"
-        base_obs = get_as_of_observation(clean_df, target_base_date)
+    base_cutoff = f"{year - 1}-12-31" if display_type == "price" else f"{year}-01-01"
+    base_obs = get_as_of_observation(clean_df, base_cutoff)
+    if base_obs is None:
+        # Series starts during the year
+        first = clean_df.iloc[0]
+        base_obs = {"date": str(first["date"]), "value": float(first["value"])}
 
     if base_obs is not None:
         base_val = base_obs["value"]
@@ -193,10 +225,8 @@ def compute_metric_stats(
         res["cycle_high"] = None
         res["cycle_high_date"] = None
         # For pure flow quantities, YTD is the cumulative sum of flows in current year
-        if metric_id in ("in_fpi_equity", "in_dii_equity", "in_fpi_debt"):
-            ytd_rows = clean_df[clean_df["date"] >= f"{year}-01-01"]
-            if not ytd_rows.empty:
-                res["ytd"] = round(float(ytd_rows["value"].sum()), 2)
+        if metric_id in WEEKLY_FLOW_IDS:
+            res["ytd"] = weekly_flow_ytd(flow_rows, year)
     else:
         cycle_df = clean_df[clean_df["date"] >= "2023-01-01"]
         if not cycle_df.empty:

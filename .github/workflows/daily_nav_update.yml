@@ -11,6 +11,11 @@ on:
     - cron: '45 13 * * 1-5'
   workflow_dispatch:
     # Allows manual trigger at any time from GitHub Actions UI
+    inputs:
+      rebuild_from:
+        description: 'Optional: re-fetch saved days from this date (YYYY-MM-DD)'
+        required: false
+        default: ''
 
 concurrency:
   group: daily-nav-update
@@ -38,8 +43,10 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run Daily NAV Tracker
+        env:
+          REBUILD_FROM: ${{ inputs.rebuild_from }}
         run: |
-          python scripts/daily_nav.py --unlisted-policy carry-inception
+          python scripts/daily_nav.py --unlisted-policy carry-inception ${REBUILD_FROM:+--rebuild-from "$REBUILD_FROM"}
 
       - name: Commit and push updated NAV data
         run: |

@@ -60,11 +60,10 @@ def fetch_damodaran_erp() -> Dict[str, Dict[str, Any]]:
             return results
             
     except Exception as e:
-        print(f"[Damodaran] Warning: Could not fetch ctryprem.html ({e}). Using official 7.08% fallback.")
+        print(f"[Damodaran] Warning: Could not fetch ctryprem.html ({e}). Keeping history.")
+        return {}
 
-    # Fallback to official Damodaran Jan 2026 print
-    results["in_nifty_erp"] = {"date": today_str, "value": 7.08}
-    results["in_crp_damodaran"] = {"date": today_str, "value": 2.85}
+    print("[Damodaran] Warning: India row not found in ctryprem.html. Keeping history.")
     return results
 
 if __name__ == "__main__":

@@ -122,6 +122,9 @@ def _parse_te_date(date_cell: str, ref_year: int) -> str:
     for fmt in ("%b/%d", "%b %d"):
         try:
             parsed = datetime.strptime(f"{cleaned}/{ref_year}", f"{fmt}/%Y")
+            # The page omits the year, so in early January "Dec/31" means last year.
+            if parsed.date() > datetime.now().date():
+                parsed = datetime.strptime(f"{cleaned}/{ref_year - 1}", f"{fmt}/%Y")
             return parsed.strftime("%Y-%m-%d")
         except ValueError:
             continue

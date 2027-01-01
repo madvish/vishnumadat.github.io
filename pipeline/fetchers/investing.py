@@ -141,33 +141,33 @@ def fetch_investing_macro_indicators() -> Dict[str, Dict[str, Any]]:
                 data_map[name] = val_str
 
         metric_map = {
-            "in_macro_cpi": ("Inflation Rate", 6.09),
-            "in_macro_wpi": ("Producer Prices Change", 12.07),
-            "in_macro_iip": ("Industrial Production", 6.70),
-            "in_macro_gdp": ("GDP Annual Growth Rate", 7.80),
-            "in_macro_mfg_pmi": ("Manufacturing PMI", 56.0),
-            "in_macro_srv_pmi": ("Services PMI", 55.3),
-            "in_macro_trade_deficit": ("Balance of Trade", -39.88),
-            "in_macro_cab": ("Current Account to GDP", -0.60),
-            "in_credit_growth": ("Loan Growth", 19.50),
-            "in_deposit_growth": ("Deposit Growth", 16.90),
-            "in_forex_reserves": ("Foreign Exchange Reserves", 705.34),
+            "in_macro_cpi": "Inflation Rate",
+            "in_macro_wpi": "Producer Prices Change",
+            "in_macro_iip": "Industrial Production",
+            "in_macro_gdp": "GDP Annual Growth Rate",
+            "in_macro_mfg_pmi": "Manufacturing PMI",
+            "in_macro_srv_pmi": "Services PMI",
+            "in_macro_trade_deficit": "Balance of Trade",
+            "in_macro_cab": "Current Account to GDP",
+            "in_credit_growth": "Loan Growth",
+            "in_deposit_growth": "Deposit Growth",
+            "in_forex_reserves": "Foreign Exchange Reserves",
         }
 
-        for mid, (source_key, default_v) in metric_map.items():
+        # A missing or unreadable figure is skipped, never replaced with a placeholder.
+        for mid, source_key in metric_map.items():
             raw = data_map.get(source_key)
-            if raw:
-                try:
-                    val = float(raw)
-                    if mid == "in_forex_reserves" and val > 10000:
-                        # Convert USD Million to USD Billion
-                        val = round(val / 1000.0, 2)
-                    results[mid] = {"date": today_str, "value": val}
-                except ValueError:
-                    if default_v is not None:
-                        results[mid] = {"date": today_str, "value": default_v}
-            elif default_v is not None:
-                results[mid] = {"date": today_str, "value": default_v}
+            try:
+                val = float(raw) if raw else None
+            except ValueError:
+                val = None
+            if val is None:
+                print(f"[Macro Intelligence] No usable value for '{source_key}'; keeping history.")
+                continue
+            if mid == "in_forex_reserves" and val > 10000:
+                # Convert USD Million to USD Billion
+                val = round(val / 1000.0, 2)
+            results[mid] = {"date": today_str, "value": val}
 
         print(f"[Macro Intelligence] Successfully fetched {len(results)} indicators.")
 
